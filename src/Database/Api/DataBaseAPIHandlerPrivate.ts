@@ -8,6 +8,7 @@
 
 // source imports
 import { type Request, type Response } from 'express'
+import { UserDataRead } from './DatabaseSearch.js';
 
 // files main function
 export function DataBaseAPIHandlerPrivate(express: any, port: number, request_auth_key: string | undefined): Error | void {
@@ -28,6 +29,31 @@ export function DataBaseAPIHandlerPrivate(express: any, port: number, request_au
       switch(request_type) {
         case 'user':
           
+          // data request types
+          const username_search = req.headers['username_search']
+          const username_request_type = req.headers['username_request_type']
+
+          // just dus nothing fr fr
+          if (!username_request_type) {}
+          else if (!username_search) {}
+          else {
+
+            // if anything is set this will run
+            switch(username_request_type) {
+              case 'full': 
+
+                // this will give the following
+                // [ playtime, kills, deaths, total message, first join, last leave, total joins, total leaves ]
+                UserDataRead(username_search.toString(), 'full')
+                break;
+              
+              default:
+
+                break;
+            }
+          }
+
+
           break;
 
         case 'message':
